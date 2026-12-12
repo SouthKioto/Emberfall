@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/kioto/Projekty/emberfall/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
