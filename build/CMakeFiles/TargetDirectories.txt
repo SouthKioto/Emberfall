@@ -1,3 +1,0 @@
-/home/kioto/Projekty/emberfall/build/CMakeFiles/Emberfall.dir
-/home/kioto/Projekty/emberfall/build/CMakeFiles/edit_cache.dir
-/home/kioto/Projekty/emberfall/build/CMakeFiles/rebuild_cache.dir
