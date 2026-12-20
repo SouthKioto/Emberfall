@@ -3,9 +3,11 @@ cmake_minimum_required(VERSION 3.20)
 project(Emberfall LANGUAGES CXX)
 
 set(EMBERFALL_SOURCES
-    main.cpp
-    include/player/Player.h
-    src/player/Player.cpp
+    src/main.cpp
+    include/entities/Player.h
+    include/core/Game.h
+    src/entities/Player.cpp
+    src/core/Game.cpp
 )
 
 add_executable(Emberfall ${EMBERFALL_SOURCES})

@@ -1,3 +1,7 @@
 #include "../include/core/Game.h"
 
-int main() { return 0; }
+int main() {
+  Game *game;
+  game->run();
+  return 0;
+}
