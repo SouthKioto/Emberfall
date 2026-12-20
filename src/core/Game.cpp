@@ -1,15 +1,15 @@
 #include "../../include/core/Game.h"
+#include "../../include/config.h"
 #include <raylib.h>
 
 void Game::run() const {
-  InitWindow(1280, 720, "Emberfall");
+  InitWindow(WINDOW_WIDTH, WINDOW_HEIGHT, WINDOW_TITLE);
 
   while (!WindowShouldClose()) {
     BeginDrawing();
     ClearBackground(RAYWHITE);
-    DrawText("Congrats! You created your first window!", 190, 200, 20,
-             LIGHTGRAY);
 
+    this->player_.drawPlayer();
     EndDrawing();
   }
 
