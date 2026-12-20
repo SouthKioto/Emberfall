@@ -1,7 +1,7 @@
 #include "../../include/core/Game.h"
 #include <raylib.h>
 
-void Game::run() {
+void Game::run() const {
   InitWindow(1280, 720, "Emberfall");
 
   while (!WindowShouldClose()) {
