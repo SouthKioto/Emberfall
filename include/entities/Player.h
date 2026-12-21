@@ -15,10 +15,10 @@ public:
   ~Player();
 
   std::string getName() const;
+  Vector2 handleInput() const;
 
   void update(float dt) override;
   void onDeath() override;
-
   void draw() const override;
 };
 

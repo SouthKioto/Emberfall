@@ -2,7 +2,10 @@
 #include "../../include/config.h"
 #include <raylib.h>
 
-Game::Game() : player_("PlayerOne", {0, WINDOW_HEIGHT / 2}) {}
+Game::Game() : player_("PlayerOne", {0, WINDOW_HEIGHT / 2}) {
+  this->camera_.offset = {WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2};
+  this->camera_.zoom = 1;
+}
 
 Game::~Game() {}
 
@@ -20,11 +23,21 @@ void Game::run() {
   CloseWindow();
 }
 
-void Game::update(float dt) { player_.update(dt); }
+void Game::update(float dt) {
+  player_.update(dt);
+  this->camera_.target = player_.getPosition();
+}
+
 void Game::draw() const {
   BeginDrawing();
   ClearBackground(RAYWHITE);
+
+  BeginMode2D(this->camera_);
+  DrawCircleV({0, WINDOW_HEIGHT / 2}, 40, RED);
+
   this->player_.draw();
+
+  EndMode2D();
 
   EndDrawing();
 }

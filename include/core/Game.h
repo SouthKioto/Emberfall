@@ -11,7 +11,7 @@ private:
   // std::vector<std::unique_ptr<Enemy>> enemies_;
   // std::vector<Projectile> projectiles_;
   // Map map_;
-  // Camera2D camera_{};
+  Camera2D camera_{0};
 
 public:
   Game();
