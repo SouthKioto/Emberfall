@@ -9,10 +9,12 @@ protected:
 
 public:
   Entity(Vector2 position);
-  ~Entity();
+  virtual ~Entity() = default;
 
-  virtual void update(Vector2 dt) = 0;
-  virtual void draw() = 0;
+  virtual void update(float dt) = 0;
+  virtual void draw() const = 0;
+
+  Vector2 getPosition() const;
 };
 
 #endif

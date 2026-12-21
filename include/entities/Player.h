@@ -8,26 +8,18 @@
 
 class Player : public Character {
 private:
-  std::string name;
+  std::string name_;
 
 public:
-  Player(const std::string &name);
+  Player(const std::string &name, Vector2 position);
   ~Player();
 
-  std::string getName();
-  int getHealthPoints() override;
-  int getManaPoints() override;
-  double getSpeed() override;
+  std::string getName() const;
 
-  void update(Vector2 dt) override;
-  void takeDamage() override;
+  void update(float dt) override;
   void onDeath() override;
 
-  void setHealthPoints(const int hp) override;
-  void setManaPoints(const int mp) override;
-  void setSpeed(const double speed) override;
-
-  void draw() override;
+  void draw() const override;
 };
 
 #endif

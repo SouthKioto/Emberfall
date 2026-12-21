@@ -5,21 +5,27 @@
 class Character : public Entity {
 
 private:
-  int healtPoints;
-  int manaPoints;
-  double speed;
+  bool dead_ = false;
+  float healthPoints_ = 100;
+  float currentHp_;
+  float manaPoints_ = 200;
+  float speed_ = 100;
 
-public:
-  virtual void takeDamage() = 0;
+protected:
   virtual void onDeath() = 0;
 
-  virtual int getHealthPoints();
-  virtual int getManaPoints();
-  virtual double getSpeed();
+public:
+  Character(Vector2 position);
 
-  virtual void setHealthPoints(const int hp);
-  virtual void setManaPoints(const int mp);
-  virtual void setSpeed(const double speed);
+  void takeDamage(float damage);
+  float getHealthPoints() const;
+  float getCurrentHealthPoints() const;
+  float getManaPoints() const;
+  float getSpeed() const;
+
+  void setHealthPoints(const float hp);
+  void setManaPoints(const float mp);
+  void setSpeed(const float speed);
 };
 
 #endif
