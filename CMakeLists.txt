@@ -5,8 +5,14 @@ project(Emberfall LANGUAGES CXX)
 set(EMBERFALL_SOURCES
     src/main.cpp
     include/entities/Player.h
+    include/entities/Character.h
+    include/entities/Entity.h
     include/core/Game.h
+
+
     src/entities/Player.cpp
+    src/entities/Character.cpp
+    src/entities/Entity.cpp
     src/core/Game.cpp
 )
 

@@ -5,16 +5,19 @@
 
 class Game {
 private:
+  Player player_;
   void update(float dt);
   void draw() const;
-  Player player_;
   // std::vector<std::unique_ptr<Enemy>> enemies_;
   // std::vector<Projectile> projectiles_;
   // Map map_;
-  // Camera2D camera_{};
+  Camera2D camera_{0};
 
 public:
-  void run() const;
+  Game();
+  ~Game();
+
+  void run();
 };
 
 #endif

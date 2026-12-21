@@ -1,30 +1,25 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
+#include "../../include/config.h"
+#include "Character.h"
 #include <iostream>
+#include <raylib.h>
 
-class Player {
+class Player : public Character {
 private:
-  int health_points;
-  int mana_points;
-  double speed;
-  // Class class;
-  std::string name;
+  std::string name_;
 
 public:
-  Player(const std::string &name);
+  Player(const std::string &name, Vector2 position);
   ~Player();
 
-  std::string getName();
-  int getHealthPoints();
-  int getManaPoints();
-  double getSpeed();
+  std::string getName() const;
+  Vector2 handleInput() const;
 
-  void setHealthPoints(const int hp);
-  void setManaPoints(const int mp);
-  void setSpeed(const double speed);
-
-  void drawPlayer();
+  void update(float dt) override;
+  void onDeath() override;
+  void draw() const override;
 };
 
 #endif
