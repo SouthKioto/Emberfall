@@ -9,7 +9,7 @@ private:
   float healthPoints_ = 100;
   float currentHp_;
   float manaPoints_ = 200;
-  float speed_ = 100;
+  float speed_ = 400;
 
 protected:
   virtual void onDeath() = 0;

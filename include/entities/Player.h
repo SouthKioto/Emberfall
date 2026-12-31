@@ -17,7 +17,7 @@ public:
   std::string getName() const;
   Vector2 handleInput() const;
 
-  void update(float dt) override;
+  void update(float dt, Map map) override;
   void onDeath() override;
   void draw() const override;
 };

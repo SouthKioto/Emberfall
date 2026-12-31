@@ -1,18 +1,28 @@
 #include "../../include/entities/Player.h"
 #include <raymath.h>
 
+#define RADIUS 70
+
 Player::Player(const std::string &name, Vector2 position)
     : Character(position), name_(name) {}
 
 Player::~Player() {}
 
-void Player::draw() const { DrawCircleV(position_, 20, BLUE); }
+void Player::draw() const { DrawCircleV(position_, RADIUS, BLUE); }
 
-void Player::update(float dt) {
+void Player::update(float dt, Map map) {
   Vector2 direction = this->handleInput();
 
-  this->position_.x += direction.x * this->getSpeed() * dt;
-  this->position_.y += direction.y * this->getSpeed() * dt;
+  float x = direction.x * this->getSpeed() * dt;
+  float y = direction.y * this->getSpeed() * dt;
+
+  if (!map.collides({position_.x + x, position_.y}, RADIUS)) {
+    this->position_.x += x;
+  }
+
+  if (!map.collides({position_.x, position_.y + y}, RADIUS)) {
+    this->position_.y += y;
+  }
 }
 
 Vector2 Player::handleInput() const {
