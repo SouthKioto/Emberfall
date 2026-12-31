@@ -7,12 +7,16 @@ set(EMBERFALL_SOURCES
     include/entities/Player.h
     include/entities/Character.h
     include/entities/Entity.h
+    include/world/DrunkardWalkGenerator.h
+    include/world/Map.h
     include/core/Game.h
 
 
     src/entities/Player.cpp
     src/entities/Character.cpp
     src/entities/Entity.cpp
+    src/world/DrunkardWalkGenerator.cpp
+    src/world/Map.cpp
     src/core/Game.cpp
 )
 
